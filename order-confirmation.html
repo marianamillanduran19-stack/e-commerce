@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido Confirmado - Mi Tienda Online</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .confirmation-container {
+            max-width: 800px;
+            margin: 4rem auto;
+            padding: 3rem;
+            text-align: center;
+        }
+        .success-icon {
+            font-size: 5rem;
+            color: var(--success-color);
+            margin-bottom: 1rem;
+        }
+        .order-details {
+            background: var(--light-color);
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>MiTienda</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="confirmation-container">
+        <i class="fas fa-check-circle success-icon"></i>
+        <h1>¡Pedido Confirmado!</h1>
+        <p>Gracias por tu compra. Hemos recibido tu pedido y lo procesaremos pronto.</p>
+        
+        <div class="order-details" id="orderDetails">
+            <!-- Order details will be loaded here -->
+        </div>
+        
+        <p>Recibirás un email de confirmación con los detalles de tu pedido y el seguimiento del envío.</p>
+        
+        <div class="actions">
+            <a href="index.html" class="btn btn-primary">Volver a la Tienda</a>
+            <a href="orders.html" class="btn" style="background: var(--secondary-color); color: white;">Ver Mis Pedidos</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const lastOrder = JSON.parse(localStorage.getItem('lastOrder'));
+            
+            if (!lastOrder) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            const orderDetails = document.getElementById('orderDetails');
+            orderDetails.innerHTML = `
+                <h3>Detalles del Pedido</h3>
+                <div class="detail-row">
+                    <strong>Número de Pedido:</strong>
+                    <span>${lastOrder.orderNumber}</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Fecha:</strong>
+                    <span>${new Date(lastOrder.orderDate).toLocaleDateString('es-ES')}</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Total:</strong>
+                    <span>$${lastOrder.totals.total}</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Método de Envío:</strong>
+                    <span>${lastOrder.shipping === 'express' ? 'Express' : 'Estándar'}</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Dirección de Envío:</strong>
+                    <span>${lastOrder.customer.address}, ${lastOrder.customer.city}</span>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>
